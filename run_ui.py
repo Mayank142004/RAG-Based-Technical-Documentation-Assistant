@@ -1,12 +1,3 @@
-"""
-Entry point to run the Streamlit UI.
-
-Usage:
-    python run_ui.py
-    OR
-    streamlit run ui/streamlit_app.py
-"""
-
 import subprocess
 import sys
 

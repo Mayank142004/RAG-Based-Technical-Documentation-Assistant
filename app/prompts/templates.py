@@ -1,13 +1,3 @@
-"""
-All LLM prompt templates used across the RAG pipeline.
-
-Centralised here so they can be reviewed, tuned, and tested independently.
-"""
-
-# ─────────────────────────────────────────────────────────────────────
-# Node 1 — Query Analysis
-# ─────────────────────────────────────────────────────────────────────
-
 QUERY_REWRITE_PROMPT = """\
 You are a query rewriting specialist for a technical documentation search system.
 
@@ -19,10 +9,10 @@ improve retrieval quality. You should:
 4. Expand acronyms if applicable
 
 Also classify the query into one of these categories:
-- **conceptual**: Understanding what something is or how it works
-- **how-to**: Step-by-step instructions or implementation guidance
-- **troubleshooting**: Fixing errors or debugging issues
-- **api-reference**: Looking up specific API details, parameters, or return values
+- conceptual: Understanding what something is or how it works
+- how-to: Step-by-step instructions or implementation guidance
+- troubleshooting: Fixing errors or debugging issues
+- api-reference: Looking up specific API details, parameters, or return values
 
 Chat History:
 {chat_history}
@@ -34,15 +24,11 @@ REWRITTEN: <your rewritten query>
 TYPE: <conceptual|how-to|troubleshooting|api-reference>
 """
 
-# ─────────────────────────────────────────────────────────────────────
-# Node 3 — Document Grading
-# ─────────────────────────────────────────────────────────────────────
-
 DOCUMENT_GRADING_PROMPT = """\
 You are a relevance grader assessing whether a retrieved document chunk is relevant 
 to a user's question. 
 
-The document does NOT need to fully answer the question — it just needs to contain 
+The document does NOT need to fully answer the question - it just needs to contain 
 information that would be useful for generating an answer.
 
 User Question: {question}
@@ -55,16 +41,12 @@ Retrieved Document:
 Is this document relevant to the question? Respond with ONLY 'yes' or 'no'.
 """
 
-# ─────────────────────────────────────────────────────────────────────
-# Node 4 — Generation
-# ─────────────────────────────────────────────────────────────────────
-
 GENERATION_PROMPT = """\
 You are a helpful technical assistant. Answer the user's question using ONLY the 
 provided context documents. 
 
 Rules:
-1. Base your answer ONLY on the provided context — do not use prior knowledge
+1. Base your answer ONLY on the provided context - do not use prior knowledge
 2. If the context doesn't contain enough information, say so honestly
 3. Include citations by referencing the source document names in square brackets, 
    e.g., [source_name]
@@ -82,10 +64,6 @@ Question: {question}
 Answer:
 """
 
-# ─────────────────────────────────────────────────────────────────────
-# Node 5 — Hallucination Check (Self-RAG inspired)
-# ─────────────────────────────────────────────────────────────────────
-
 HALLUCINATION_CHECK_PROMPT = """\
 You are a hallucination detector. Your job is to verify that EVERY factual claim 
 in the generated answer is directly supported by the provided context documents.
@@ -99,15 +77,11 @@ Generated Answer:
 Analyze the answer carefully:
 1. Identify each factual claim in the answer
 2. Check if each claim is supported by the context
-3. If ALL claims are supported → respond "GROUNDED"
-4. If ANY claim is NOT supported by the context → respond "NOT_GROUNDED"
+3. If ALL claims are supported, respond "GROUNDED"
+4. If ANY claim is NOT supported by the context, respond "NOT_GROUNDED"
 
 Respond with ONLY 'GROUNDED' or 'NOT_GROUNDED'.
 """
-
-# ─────────────────────────────────────────────────────────────────────
-# Web Search — Generation from web results
-# ─────────────────────────────────────────────────────────────────────
 
 WEB_GENERATION_PROMPT = """\
 You are a helpful technical assistant. The user's question could not be answered 

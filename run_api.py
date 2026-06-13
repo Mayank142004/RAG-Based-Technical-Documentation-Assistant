@@ -1,10 +1,3 @@
-"""
-Entry point to run the FastAPI server.
-
-Usage:
-    python run_api.py
-"""
-
 import uvicorn
 from app.config import settings
 

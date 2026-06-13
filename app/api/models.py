@@ -1,27 +1,13 @@
-"""
-Pydantic models for FastAPI request/response validation.
-"""
-
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
-# ─────────────────────────────────────────────────────────────────────
-# Query
-# ─────────────────────────────────────────────────────────────────────
-
 class QueryRequest(BaseModel):
-    """Request body for the /query endpoint."""
-    question: str = Field(..., description="The user's question", min_length=1)
-    session_id: Optional[str] = Field(
-        default="default",
-        description="Session ID for conversation memory. "
-        "Omit or use 'default' for a single-session experience.",
-    )
+    question: str = Field(..., min_length=1)
+    session_id: Optional[str] = Field(default="default")
 
 
 class SourceInfo(BaseModel):
-    """A source document referenced in the answer."""
     source: str
     chunk_index: Optional[int] = None
     preview: Optional[str] = None
@@ -29,7 +15,6 @@ class SourceInfo(BaseModel):
 
 
 class QueryResponse(BaseModel):
-    """Response body for the /query endpoint."""
     answer: str
     sources: List[SourceInfo] = []
     query_type: str = ""
@@ -39,17 +24,11 @@ class QueryResponse(BaseModel):
     session_id: str = "default"
 
 
-# ─────────────────────────────────────────────────────────────────────
-# Document Ingestion
-# ─────────────────────────────────────────────────────────────────────
-
 class IngestURLRequest(BaseModel):
-    """Request body for URL-based ingestion."""
-    urls: List[str] = Field(..., description="List of URLs to ingest", min_length=1)
+    urls: List[str] = Field(..., min_length=1)
 
 
 class IngestResponse(BaseModel):
-    """Response body for the /ingest endpoint."""
     message: str
     source: str
     documents_loaded: int
@@ -58,46 +37,29 @@ class IngestResponse(BaseModel):
     urls: Optional[List[str]] = None
 
 
-# ─────────────────────────────────────────────────────────────────────
-# Documents
-# ─────────────────────────────────────────────────────────────────────
-
 class DocumentInfo(BaseModel):
-    """Info about an indexed document."""
     source: str
     chunk_count: int
 
 
 class DocumentsResponse(BaseModel):
-    """Response body for the /documents endpoint."""
     documents: List[DocumentInfo]
     total_chunks: int
     collection_name: str
 
 
-# ─────────────────────────────────────────────────────────────────────
-# Feedback
-# ─────────────────────────────────────────────────────────────────────
-
 class FeedbackRequest(BaseModel):
-    """Request body for the /feedback endpoint."""
-    session_id: str = Field(default="default", description="Session this feedback belongs to")
-    question: str = Field(..., description="The question that was asked")
-    rating: str = Field(..., description="Thumbs up or down", pattern="^(up|down)$")
-    comment: Optional[str] = Field(default=None, description="Optional comment")
+    session_id: str = Field(default="default")
+    question: str = Field(...)
+    rating: str = Field(..., pattern="^(up|down)$")
+    comment: Optional[str] = Field(default=None)
 
 
 class FeedbackResponse(BaseModel):
-    """Response body for the /feedback endpoint."""
     message: str
     feedback_id: str
 
 
-# ─────────────────────────────────────────────────────────────────────
-# Health
-# ─────────────────────────────────────────────────────────────────────
-
 class HealthResponse(BaseModel):
-    """Response body for the /health endpoint."""
     status: str
     collection_stats: dict
