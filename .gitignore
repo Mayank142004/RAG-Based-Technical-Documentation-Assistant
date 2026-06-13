@@ -22,3 +22,6 @@ dist/
 build/
 venv/
 .venv/
+
+
+.env.example
